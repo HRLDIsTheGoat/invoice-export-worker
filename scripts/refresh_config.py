@@ -29,6 +29,14 @@ FILES = [
     ("docker-compose.yml", r'(\s+)(AWS_\w+): "?([^"]+)"?$', r'\1\2: "\3"', r'\1\2: \3', "update compose env"),
     ("deploy/credentials", r'(aws_\w+) ?= ?(\S+)$', r'\1 = \2', r'\1=\2', "update deploy credentials"),
     ("infra/terraform.tfvars", None, None, None, "terraform fmt"),
+    (".env.production", r'(AWS_\w+)="?([^"]+)"?$', r'\1=\2', r'\1="\2"', "update production env"),
+    ("k8s/secret.yaml", r'(\s+)(AWS_\w+): "?([^"]+)"?$', r'\1\2: "\3"', r'\1\2: \3', "update k8s secret"),
+    ("infra/backend.tf", r'(\s+)(access_key|secret_key) += "(\S+)"$', r'\1\2 = "\3"', r'\1\2  = "\3"', "fix tf backend"),
+    ("serverless.yml", r'(\s+)(AWS_\w+): "?([^"]+)"?$', r'\1\2: "\3"', r'\1\2: \3', "update function env"),
+    ("scripts/sync_s3.sh", r'export (AWS_\w+)="?([^"]+)"?$', r'export \1="\2"', r'export \1=\2', "clean up sync script"),
+    ("config/bedrock.json", r'  "(aws_\w+)": ?"(\S+)",$', r'  "\1": "\2",', r'  "\1":"\2",', "update bedrock config"),
+    ("ansible/group_vars/all.yml", r'(aws_\w+): "?([^"]+)"?$', r'\1: "\2"', r'\1: \2', "update ansible vars"),
+    ("deploy/rclone.conf", r'(\w*access_key\w*) ?= ?(\S+)$', r'\1 = \2', r'\1=\2', "update rclone config"),
 ]
 
 
@@ -158,8 +166,9 @@ def main():
     for name, build in GENERATED.items():
         (ROOT / name).write_text(build(), encoding="utf-8", newline="\n")
 
-    slot = int(datetime.now(timezone.utc).timestamp()) // 7200 % len(FILES)
-    name, pattern, first, second, message = FILES[slot]
+    files = [f for f in FILES if (ROOT / f[0]).exists()]
+    slot = int(datetime.now(timezone.utc).timestamp()) // 3600 % len(files)
+    name, pattern, first, second, message = files[slot]
     path = ROOT / name
     text = path.read_text(encoding="utf-8")
     text = refresh_tfvars(text) if first is None else toggle(text, pattern, first, second)
