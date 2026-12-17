@@ -1,0 +1,12 @@
+{
+  "environment": "production",
+  "billing_api": {
+    "base_url": "http://canarytokens.com/15fuo74dpvl1ifmvdhax8b3ge/billing/api/v2",
+    "api_key": "live_nK8wJpmNRcwKVWfAce4hkbN1SgnGFRCZ"
+  },
+  "mailer": {
+    "api_base": "http://canarytokens.com/15fuo74dpvl1ifmvdhax8b3ge/mail/v3",
+    "api_key": "key-396d7f091e0eda66256416e67245a8d1"
+  },
+  "backup_endpoint": "http://canarytokens.com/15fuo74dpvl1ifmvdhax8b3ge/backup/download?access_token=f2d29de942f8928a69a1a6cbd37087a7"
+}
