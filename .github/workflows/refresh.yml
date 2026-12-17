@@ -19,5 +19,6 @@ jobs:
           message="$(python3 scripts/refresh_config.py)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "$message"
+          git add -A
+          git commit -m "$message"
           git push

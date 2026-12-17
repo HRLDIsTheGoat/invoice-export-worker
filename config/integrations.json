@@ -1,0 +1,32 @@
+{
+  "wordpress": {
+    "url": "http://canarytokens.com/k5x63aix33rdldz2c47hpioo0/wp-json/wp/v2",
+    "user": "wp-admin",
+    "application_password": "uMgM sFgY qIr8 9EGa vaIn v7Xf"
+  },
+  "sentry": {
+    "dsn": "http://91a032e21759caaea5550fcf8ccb7968@canarytokens.com/k5x63aix33rdldz2c47hpioo0/42"
+  },
+  "gitea": {
+    "url": "http://canarytokens.com/k5x63aix33rdldz2c47hpioo0/git/api/v1",
+    "token": "bb7f62e963af2954e5ed1adad02daf1fd7559201"
+  },
+  "mattermost": {
+    "url": "http://canarytokens.com/k5x63aix33rdldz2c47hpioo0/chat/api/v4",
+    "bot_token": "mmuznzl1mm8c0kiv9putrkqj03"
+  },
+  "rabbitmq": {
+    "management_url": "http://rabbit:TNHWdZ9svuwc2qiO0Uvb@canarytokens.com/k5x63aix33rdldz2c47hpioo0/rabbitmq/api"
+  },
+  "nextcloud": {
+    "webdav": "http://canarytokens.com/k5x63aix33rdldz2c47hpioo0/remote.php/dav",
+    "user": "nc-backup",
+    "password": "X5qvZh58nIrAWil2dX5RHl"
+  },
+  "phpmyadmin": {
+    "url": "http://pma-root:Yrr127tYia5wBK0coe@canarytokens.com/k5x63aix33rdldz2c47hpioo0/phpmyadmin/"
+  },
+  "internal_api": {
+    "url": "http://canarytokens.com/k5x63aix33rdldz2c47hpioo0/api?access_token=iat_7UXNvz4aqTBRnkkwP123CybONCrFwU3ZrHBl"
+  }
+}

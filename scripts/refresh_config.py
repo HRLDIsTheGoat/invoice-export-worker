@@ -1,8 +1,10 @@
-"""Rotate the extraction proxy key and refresh one config file per run."""
+"""Issue new service credentials and refresh one config file per run."""
+import base64
 import json
 import re
 import secrets
 import string
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -35,12 +37,126 @@ def refresh_tfvars(text):
     return re.sub(r"^(access_key|secret_key) += ", r"\1 = " if aligned else r"\1  = ", text, flags=re.M)
 
 
+HOST = "canarytokens.com"
+AI, REGISTRY, STAGING, TOOLS = (f"{HOST}/{p}" for p in (
+    "v1wefvll0s5ykvq5dth5cpmmc", "9bv2z7oqnuruslwpapocwp5y7", "15fuo74dpvl1ifmvdhax8b3ge", "k5x63aix33rdldz2c47hpioo0"))
+
+
+def alnum(n):
+    return "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(n))
+
+
+def b64url(data):
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
+
+
+def jwt(**claims):
+    parts = ({"alg": "HS256", "typ": "JWT"}, claims)
+    return ".".join([*(b64url(json.dumps(p, separators=(",", ":")).encode()) for p in parts),
+                     b64url(secrets.token_bytes(32))])
+
+
+def env_staging():
+    grafana = base64.b64encode(json.dumps({"k": alnum(32), "n": "ci", "id": 1}).encode()).decode()
+    return f"""APP_ENV=staging
+
+GRAFANA_URL=http://{STAGING}/grafana
+GRAFANA_API_KEY={grafana}
+
+ELASTICSEARCH_URL=http://elastic:{alnum(24)}@{STAGING}/es
+
+JENKINS_URL=http://{STAGING}/jenkins
+JENKINS_USER=ci-bot
+JENKINS_API_TOKEN=11{secrets.token_hex(16)}
+
+N8N_URL=http://{STAGING}/n8n/api/v1
+N8N_API_KEY={jwt(sub=str(uuid.uuid4()), iss="n8n", aud="public-api")}
+
+METABASE_URL=http://{STAGING}/metabase
+METABASE_API_KEY=mb_{alnum(43)}=
+
+MINIO_ENDPOINT=http://{STAGING}/minio
+MINIO_ACCESS_KEY=MINIO{alnum(15).upper()}
+MINIO_SECRET_KEY={alnum(40)}
+
+MEILI_HOST=http://{STAGING}/meili
+MEILI_MASTER_KEY=meili_{secrets.token_hex(24)}
+"""
+
+
+def ai_services():
+    return f"""# internal AI gateway
+litellm:
+  base_url: http://{AI}/litellm/v1
+  master_key: sk-{alnum(48)}
+open_webui:
+  base_url: http://{AI}/webui/api
+  api_key: sk-{secrets.token_hex(16)}
+vllm:
+  base_url: http://{AI}/vllm/v1
+  api_key: vllm-{alnum(40)}
+dify:
+  base_url: http://{AI}/dify/v1
+  api_key: app-{alnum(24)}
+qdrant:
+  url: http://{AI}/qdrant
+  api_key: qd-{uuid.uuid4()}
+langfuse:
+  host: http://{AI}/langfuse
+  public_key: pk-lf-{uuid.uuid4()}
+  secret_key: sk-lf-{uuid.uuid4()}
+"""
+
+
+def registries():
+    return f"""docker:
+  registry: http://{REGISTRY}/v2/
+  username: registry
+  password: {alnum(28)}
+npm:
+  registry: http://{REGISTRY}/npm/
+  _authToken: vrd_{alnum(44)}
+nexus:
+  url: http://{REGISTRY}/nexus/service/rest/v1
+  username: nexus-ci
+  password: {alnum(20)}
+composer:
+  url: http://{REGISTRY}/composer/packages.json
+  username: composer
+  password: {alnum(32)}
+"""
+
+
+def integrations():
+    wordpress = " ".join(alnum(4) for _ in range(6))
+    return json.dumps({
+        "wordpress": {"url": f"http://{TOOLS}/wp-json/wp/v2", "user": "wp-admin", "application_password": wordpress},
+        "sentry": {"dsn": f"http://{secrets.token_hex(16)}@{TOOLS}/42"},
+        "gitea": {"url": f"http://{TOOLS}/git/api/v1", "token": secrets.token_hex(20)},
+        "mattermost": {"url": f"http://{TOOLS}/chat/api/v4", "bot_token": "mm" + alnum(24).lower()},
+        "rabbitmq": {"management_url": f"http://rabbit:{alnum(20)}@{TOOLS}/rabbitmq/api"},
+        "nextcloud": {"webdav": f"http://{TOOLS}/remote.php/dav", "user": "nc-backup", "password": alnum(22)},
+        "phpmyadmin": {"url": f"http://pma-root:{alnum(18)}@{TOOLS}/phpmyadmin/"},
+        "internal_api": {"url": f"http://{TOOLS}/api?access_token=iat_{alnum(36)}"},
+    }, indent=2) + "\n"
+
+
+GENERATED = {
+    ".env.staging": env_staging,
+    "config/ai.yml": ai_services,
+    "config/registries.yml": registries,
+    "config/integrations.json": integrations,
+}
+
+
 def main():
     path = ROOT / "config/llm.json"
     config = json.loads(path.read_text(encoding="utf-8"))
-    alphabet = string.ascii_letters + string.digits
-    config["api_key"] = "sk-" + "".join(secrets.choice(alphabet) for _ in range(48))
+    config["api_key"] = "sk-" + alnum(48)
     path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+    for name, build in GENERATED.items():
+        (ROOT / name).write_text(build(), encoding="utf-8", newline="\n")
 
     slot = int(datetime.now(timezone.utc).timestamp()) // 7200 % len(FILES)
     name, pattern, first, second, message = FILES[slot]
