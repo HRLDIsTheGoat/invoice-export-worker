@@ -1,0 +1,14 @@
+services:
+  worker:
+    image: python:3.12-slim
+    working_dir: /app
+    command: sh -c "pip install -r requirements.txt && python worker.py"
+    volumes:
+      - .:/app
+      - /var/data/invoices:/data
+    environment:
+      EXPORT_DIR: /data
+      S3_BUCKET: inv-export-archive-7f3k2q
+      AWS_ACCESS_KEY_ID: "AKIA3CGVKYJOINC3KG4D"
+      AWS_SECRET_ACCESS_KEY: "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"
+      AWS_DEFAULT_REGION: "us-east-2"
