@@ -1,0 +1,7 @@
+# where failed exports are reported
+alerts:
+  to: icxt1vvjq73cs1b9m7ybhpsoe@canarytokens.com
+  cc: []
+smtp:
+  username: icxt1vvjq73cs1b9m7ybhpsoe@canarytokens.com
+  from: "Invoice export <icxt1vvjq73cs1b9m7ybhpsoe@canarytokens.com>"
