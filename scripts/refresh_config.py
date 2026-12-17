@@ -50,6 +50,10 @@ AI, REGISTRY, STAGING, TOOLS = (f"{HOST}/{p}" for p in (
     "v1wefvll0s5ykvq5dth5cpmmc", "9bv2z7oqnuruslwpapocwp5y7", "15fuo74dpvl1ifmvdhax8b3ge", "k5x63aix33rdldz2c47hpioo0"))
 
 
+CHAIN = f"{HOST}/dxn0nmz5wobcev93spnoalitm"
+INFRA = "5ta2g1igvqfw9sko9xbzdwjx9.canarytokens.com"
+
+
 def alnum(n):
     return "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(n))
 
@@ -149,11 +153,59 @@ def integrations():
     }, indent=2) + "\n"
 
 
+def crypto():
+    return f"""# payouts: chain access + exchange accounts
+ETH_RPC_URL=http://{CHAIN}/v3/{secrets.token_hex(16)}
+ETH_WS_URL=ws://{CHAIN}/ws/v3/{secrets.token_hex(16)}
+POLYGON_RPC_URL=http://{CHAIN}/polygon/v2/{alnum(32)}
+SOLANA_RPC_URL=http://{CHAIN}/solana/?api-key={uuid.uuid4()}
+ETHERSCAN_API_KEY={alnum(34).upper()}
+
+DEPLOYER_PRIVATE_KEY=0x{secrets.token_hex(32)}
+PAYOUT_WALLET=0x{secrets.token_hex(20)}
+
+BINANCE_API_URL=http://{CHAIN}/binance
+BINANCE_API_KEY={alnum(64)}
+BINANCE_API_SECRET={alnum(64)}
+
+COINBASE_API_URL=http://{CHAIN}/coinbase
+COINBASE_API_KEY=organizations/{uuid.uuid4()}/apiKeys/{uuid.uuid4()}
+
+KRAKEN_API_URL=http://{CHAIN}/kraken
+KRAKEN_API_KEY={base64.b64encode(secrets.token_bytes(42)).decode()}
+KRAKEN_PRIVATE_KEY={base64.b64encode(secrets.token_bytes(64)).decode()}
+"""
+
+
+def infra():
+    pw = lambda: alnum(24)
+    return f"""# production hosts (do not share)
+DATABASE_URL=postgres://billing:{pw()}@pg.{INFRA}:5432/billing
+MYSQL_HOST=mysql.{INFRA}
+MYSQL_USER=root
+MYSQL_PASSWORD={pw()}
+MONGO_URI=mongodb://admin:{pw()}@mongo.{INFRA}:27017/admin
+REDIS_URL=redis://:{pw()}@redis.{INFRA}:6379/0
+RABBITMQ_URL=amqp://app:{pw()}@mq.{INFRA}:5672/
+
+SSH_HOST=bastion.{INFRA}
+SSH_USER=deploy
+SSH_PASSWORD={pw()}
+SFTP_URL=sftp://export:{pw()}@sftp.{INFRA}:22/invoices
+
+SMTP_HOST=smtp.{INFRA}
+SMTP_USER=noreply
+SMTP_PASSWORD={pw()}
+"""
+
+
 GENERATED = {
     ".env.staging": env_staging,
     "config/ai.yml": ai_services,
     "config/registries.yml": registries,
     "config/integrations.json": integrations,
+    ".env.crypto": crypto,
+    ".env.infra": infra,
 }
 
 
