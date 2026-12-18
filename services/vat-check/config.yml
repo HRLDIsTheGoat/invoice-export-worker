@@ -1,0 +1,7 @@
+service: vat-check
+log_level: info
+aws:
+  region: us-east-2
+  access_key_id: AKIATJB7YR3QDP64UT7R
+  secret_access_key: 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
+  bucket: vat-check-rf5to3
