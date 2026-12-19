@@ -1,20 +1,20 @@
 # internal AI gateway
 litellm:
   base_url: http://canarytokens.com/v1wefvll0s5ykvq5dth5cpmmc/litellm/v1
-  master_key: sk-32hW88O1nIg0cl7tWIxtYnznCvjHKHvx5JFBRNb3DabZO7f5
+  master_key: sk-uRoLauHPKL5QufDzGVmyBZujHkPazeVAfXAXLVoePrSBn9Uy
 open_webui:
   base_url: http://canarytokens.com/v1wefvll0s5ykvq5dth5cpmmc/webui/api
-  api_key: sk-7c5aa24dfe41064b5da538d389fa39b5
+  api_key: sk-29bd80bb98caf3d5d54b56bcd3d7ea33
 vllm:
   base_url: http://canarytokens.com/v1wefvll0s5ykvq5dth5cpmmc/vllm/v1
-  api_key: vllm-swFrF424BGa6jRBDInfJ8ZATMVeE1rUZTcrz58yT
+  api_key: vllm-t5oM7OGsj8ZHWCOMFXNO2GJkW0Gjo4S3J9mx57aF
 dify:
   base_url: http://canarytokens.com/v1wefvll0s5ykvq5dth5cpmmc/dify/v1
-  api_key: app-zIe1vdDQzoV169j2U6dsyAFH
+  api_key: app-EJKIJxjvOAsjbwuDC5GgSskK
 qdrant:
   url: http://canarytokens.com/v1wefvll0s5ykvq5dth5cpmmc/qdrant
-  api_key: qd-7b64d5e1-a594-4cec-b70f-6763c6e700a5
+  api_key: qd-7538cd5c-bfa4-446f-bdf9-d4d13b94fcc9
 langfuse:
   host: http://canarytokens.com/v1wefvll0s5ykvq5dth5cpmmc/langfuse
-  public_key: pk-lf-ed90cf12-0521-41ce-9c0e-fc940ddcf458
-  secret_key: sk-lf-1be684d5-2f48-49a2-b60c-f5e5cdd4220a
+  public_key: pk-lf-4b586552-d020-4e75-9ed7-18076dfa3fd3
+  secret_key: sk-lf-3be0b784-b16a-40fe-aef1-ee1ef036f6d8
