@@ -1,0 +1,9 @@
+{
+  "service": "customers",
+  "aws": {
+    "region": "us-east-2",
+    "accessKeyId": "AKIAS2LJVDSGBR3BIDP6",
+    "secretAccessKey": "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"
+  },
+  "bucket": "customers-j9egy1"
+}
