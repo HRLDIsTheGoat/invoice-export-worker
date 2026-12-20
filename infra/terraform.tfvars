@@ -1,5 +1,5 @@
 environment = "production"
 region      = "us-east-2"
-access_key  = "AKIARCY24NXNCPJPMSP7"
-secret_key  = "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"
+access_key = "AKIARCY24NXNCPJPMSP7"
+secret_key = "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"
 bucket_name = "inv-export-archive-7f3k2q"
