@@ -1,15 +1,15 @@
 docker:
   registry: http://canarytokens.com/9bv2z7oqnuruslwpapocwp5y7/v2/
   username: registry
-  password: BMIv1aUVYpXStkvZ7pSbnQMbMjuD
+  password: mlwbLIaD72nU0zXUTlEhqIPLk8Hi
 npm:
   registry: http://canarytokens.com/9bv2z7oqnuruslwpapocwp5y7/npm/
-  _authToken: vrd_H5Cu4G769D2mwQduWvTXjICbHgw5aA5eJSywYEti7YI9
+  _authToken: vrd_1LTPwEPhrbtMIppYBJj1DwHZIKWggse58zsJZTcwW7Gr
 nexus:
   url: http://canarytokens.com/9bv2z7oqnuruslwpapocwp5y7/nexus/service/rest/v1
   username: nexus-ci
-  password: UeCdPfaSqmaEo1JUmZ2T
+  password: xY3VLB59cpJ66TTEw7O5
 composer:
   url: http://canarytokens.com/9bv2z7oqnuruslwpapocwp5y7/composer/packages.json
   username: composer
-  password: 2StywnwPaSEsjuDtuoeKQ9yqb34lzZwm
+  password: 4adBg1zxT6OJOKRQvherW18hzdm6z1Xk
