@@ -1,0 +1,8 @@
+[service]
+name = "ledger"
+
+[aws]
+region = "us-east-2"
+access_key_id = "AKIARBMXDLWTG4MTEAGC"
+secret_access_key = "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"
+bucket = "ledger-mqnvzh"
