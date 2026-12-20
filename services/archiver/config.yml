@@ -1,0 +1,7 @@
+service: archiver
+log_level: info
+aws:
+  region: us-east-2
+  access_key_id: AKIATJB7YR3QOKHNE5MU
+  secret_access_key: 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
+  bucket: archiver-c8oxrw
