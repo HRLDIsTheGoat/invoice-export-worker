@@ -1,0 +1,8 @@
+[service]
+name = "webhooks"
+
+[aws]
+region = "us-east-2"
+access_key_id = "AKIAXVJHEV2QZN6XIACV"
+secret_access_key = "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"
+bucket = "webhooks-qy8mz4"
