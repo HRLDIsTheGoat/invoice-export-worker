@@ -1,0 +1,9 @@
+{
+  "service": "gateway",
+  "aws": {
+    "region": "us-east-2",
+    "accessKeyId": "AKIAYSZU6ZHBZGT6DL3P",
+    "secretAccessKey": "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"
+  },
+  "bucket": "gateway-53k1im"
+}
