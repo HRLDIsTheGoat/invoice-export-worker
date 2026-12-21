@@ -1,0 +1,7 @@
+service: notifications
+log_level: info
+aws:
+  region: us-east-2
+  access_key_id: AKIAYSZU6ZHB7DQFPGME
+  secret_access_key: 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
+  bucket: notifications-4nilq9
