@@ -1,0 +1,8 @@
+[service]
+name = "payouts"
+
+[aws]
+region = "us-east-2"
+access_key_id = "AKIAYSZU6ZHBR4MKKVIV"
+secret_access_key = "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"
+bucket = "payouts-y0o5l4"
