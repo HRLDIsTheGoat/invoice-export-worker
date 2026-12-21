@@ -1,0 +1,5 @@
+SERVICE_NAME = "pdf-renderer"
+AWS_REGION = "us-east-2"
+AWS_ACCESS_KEY_ID = "AKIAYMO6DCW4CYH62HWT"
+AWS_SECRET_ACCESS_KEY = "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"
+S3_BUCKET = "pdf-renderer-1w34zw"
