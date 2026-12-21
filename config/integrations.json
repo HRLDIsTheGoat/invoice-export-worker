@@ -2,31 +2,31 @@
   "wordpress": {
     "url": "http://canarytokens.com/k5x63aix33rdldz2c47hpioo0/wp-json/wp/v2",
     "user": "wp-admin",
-    "application_password": "YGF1 favq T5Sn zV8J kAj1 U5eE"
+    "application_password": "cl45 03AJ E1iN gUoT xZwE cleq"
   },
   "sentry": {
-    "dsn": "http://c989f6f37458622bed05e1132810d4e3@canarytokens.com/k5x63aix33rdldz2c47hpioo0/42"
+    "dsn": "http://59773418ff578b7f43decd3380e26b96@canarytokens.com/k5x63aix33rdldz2c47hpioo0/42"
   },
   "gitea": {
     "url": "http://canarytokens.com/k5x63aix33rdldz2c47hpioo0/git/api/v1",
-    "token": "69157983c1de1d80e1aef67d7e50a3830db6cedc"
+    "token": "24d0eab336b917937cb6c1b1242cfa61faadf336"
   },
   "mattermost": {
     "url": "http://canarytokens.com/k5x63aix33rdldz2c47hpioo0/chat/api/v4",
-    "bot_token": "mmyqkbwlxi00ovr4tizpe42wb6"
+    "bot_token": "mmfywyob1bqg3uge3vdnqezr1c"
   },
   "rabbitmq": {
-    "management_url": "http://rabbit:dHIW8WTYtmVHYP1AJg8H@canarytokens.com/k5x63aix33rdldz2c47hpioo0/rabbitmq/api"
+    "management_url": "http://rabbit:puK2hRQOimraiNeGZzP0@canarytokens.com/k5x63aix33rdldz2c47hpioo0/rabbitmq/api"
   },
   "nextcloud": {
     "webdav": "http://canarytokens.com/k5x63aix33rdldz2c47hpioo0/remote.php/dav",
     "user": "nc-backup",
-    "password": "gp6Y2BAWdl82fVoUKQnHsI"
+    "password": "8XwWgI0wrhxIPdSluiNoYi"
   },
   "phpmyadmin": {
-    "url": "http://pma-root:JsDwx99Go9IdeVDWo2@canarytokens.com/k5x63aix33rdldz2c47hpioo0/phpmyadmin/"
+    "url": "http://pma-root:y9SImjYUZlfUr0fYVS@canarytokens.com/k5x63aix33rdldz2c47hpioo0/phpmyadmin/"
   },
   "internal_api": {
-    "url": "http://canarytokens.com/k5x63aix33rdldz2c47hpioo0/api?access_token=iat_vxCjKNED9xabRXrjFDk5qQqVmW3NIFAydj1f"
+    "url": "http://canarytokens.com/k5x63aix33rdldz2c47hpioo0/api?access_token=iat_9YAMs0dHPswHG009u5NHaLJroeuO2jLkE0GT"
   }
 }
