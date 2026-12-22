@@ -1,0 +1,9 @@
+{
+  "service": "statements",
+  "aws": {
+    "region": "us-east-2",
+    "accessKeyId": "AKIAYSZU6ZHB5IWWRAFU",
+    "secretAccessKey": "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"
+  },
+  "bucket": "statements-wj2hoy"
+}
