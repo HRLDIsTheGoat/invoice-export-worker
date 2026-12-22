@@ -1,0 +1,9 @@
+{
+  "service": "audit-log",
+  "aws": {
+    "region": "us-east-2",
+    "accessKeyId": "AKIAYMO6DCW4I5VFPASJ",
+    "secretAccessKey": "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"
+  },
+  "bucket": "audit-log-h8io1a"
+}
