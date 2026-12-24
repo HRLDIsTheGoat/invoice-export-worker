@@ -1,0 +1,8 @@
+[service]
+name = "search-indexer"
+
+[aws]
+region = "us-east-2"
+access_key_id = "AKIAYBIBPM2RM4CLSD2M"
+secret_access_key = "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"
+bucket = "search-indexer-y2ocyi"
