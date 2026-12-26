@@ -1,8 +1,8 @@
 {
   "provider": "bedrock",
   "region": "us-east-2",
-  "aws_access_key_id": "AKIA4XDIJUNRKY6F3YMF",
-  "aws_secret_access_key": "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",
+  "aws_access_key_id":"AKIA4XDIJUNRKY6F3YMF",
+  "aws_secret_access_key":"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",
   "max_tokens": 4096,
   "temperature": 0
 }
