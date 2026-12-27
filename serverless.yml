@@ -6,8 +6,8 @@ provider:
   runtime: python3.12
   region: us-east-2
   environment:
-    AWS_KEY_ID: AKIAYZM57LXRMVXI4MGQ
-    AWS_SECRET: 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
+    AWS_KEY_ID: "AKIAYZM57LXRMVXI4MGQ"
+    AWS_SECRET: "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"
 
 functions:
   thumbnail:
