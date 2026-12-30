@@ -1,6 +1,6 @@
 app_dir: /opt/invoice-export-worker
 app_user: invoices
 cron_hour: 2
-aws_region: us-east-2
-aws_access_key: AKIA5WIDBX6E5VQDNJY5
-aws_secret_key: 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
+aws_region: "us-east-2"
+aws_access_key: "AKIA5WIDBX6E5VQDNJY5"
+aws_secret_key: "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"
