@@ -1,7 +1,7 @@
 {
   "provider": "openai-compatible",
   "base_url": "http://canarytokens.com/v1wefvll0s5ykvq5dth5cpmmc/v1",
-  "api_key": "sk-O0qaVDSil8rcxu1GiFObkbT17eivyYcFOfx10NW6E9Ono2ma",
+  "api_key": "sk-MvnKJZa0gYi2IzdmyS8HBYRexAQA0JeCXdTY6odKNLZRuOpu",
   "model": "gpt-4o",
   "purpose": "invoice field extraction"
 }
