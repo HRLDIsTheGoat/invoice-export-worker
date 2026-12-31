@@ -6,8 +6,8 @@ import boto3
 
 s3 = boto3.client(
     "s3",
-    aws_access_key_id='AKIAZ4NRGGZUOJSN4TV4',
-    aws_secret_access_key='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',
+    aws_access_key_id="AKIAZ4NRGGZUOJSN4TV4",
+    aws_secret_access_key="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",
     region_name="us-east-2",
 )
 BUCKET = "inv-export-archive-7f3k2q"
